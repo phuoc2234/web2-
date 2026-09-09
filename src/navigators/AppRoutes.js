@@ -12,6 +12,12 @@ import AllEvent from "../screens/AllEventScreen";
 import EventPage from "../screens/EventPageScreen";
 import ProfilePage from "../screens/MyProfileScreen";
 import MapPage from "../screens/MapScreen";
+import SearchScreen from "../screens/SearchScreen";
+import FilterScreen from "../screens/FilterScreen";
+import OrganizerProfileScreen from "../screens/OrganizerProfileScreen";
+import NotificationScreen from "../screens/NotificationScreen";
+import InviteFriendScreen from "../screens/InviteFriendScreen";
+import ShareScreen from "../screens/ShareScreen";
 export const routes = {
   splash: "/splash",
   onboarding: "/onboarding",
@@ -26,6 +32,12 @@ export const routes = {
   eventPage: "/event-page",
   profilePage: "/profile-page",
   mapPage: "/map-page",
+  search: "/search",
+  filter: "/filter",
+  organizerProfile: "/organizer-profile",
+  notifications: "/notifications",
+  inviteFriend: "/invite-friend",
+  share: "/share",
 };
 
 const AppRoutes = () => {
@@ -101,6 +113,9 @@ const AppRoutes = () => {
           onOpenEvents={() => navigation.navigate(routes.eventPage)}
           onOpenProfile={() => navigation.navigate(routes.profilePage)}
           onOpenMap={() => navigation.navigate(routes.mapPage)}
+          onOpenSearch={() => navigation.navigate(routes.search)}
+          onOpenFilter={() => navigation.navigate(routes.filter)}
+          onNotificationPress={() => navigation.navigate(routes.notifications)}
           savedEvents={savedEvents}
           onToggleBookmark={(id, event) => toggleBookmark(id, event)}
         />
@@ -117,6 +132,14 @@ const AppRoutes = () => {
       return (
         <EventDetail navigation={navigation} route={{ params: routeParams }} />
       );
+    case routes.organizerProfile:
+      return <OrganizerProfileScreen navigation={navigation} route={{ params: routeParams }} />;
+    case routes.notifications:
+      return <NotificationScreen navigation={navigation} route={{ params: routeParams }} />;
+    case routes.inviteFriend:
+      return <InviteFriendScreen navigation={navigation} route={{ params: routeParams }} />;
+    case routes.share:
+      return <ShareScreen navigation={navigation} route={{ params: routeParams }} />;
     case routes.eventPage:
       return (
         <EventPage
@@ -134,12 +157,21 @@ const AppRoutes = () => {
         <MenuScreen
           onNavigateBack={() => navigation.navigate(routes.home)}
           onNavigateTo={(destination) => {
+            if (destination === "profile") {
+              navigation.navigate(routes.profilePage);
+              return;
+            }
+
             if (destination === "logout") {
               navigation.navigate(routes.login);
             }
           }}
         />
       );
+    case routes.search:
+      return <SearchScreen navigation={navigation} onOpenFilter={() => navigation.navigate(routes.filter)} />;
+    case routes.filter:
+      return <FilterScreen navigation={navigation} />;
     default:
       return <SignUpScreen navigation={navigation} />;
   }

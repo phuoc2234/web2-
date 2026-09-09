@@ -19,6 +19,7 @@ export const TextComponent = ({
       style={[
         {
           fontSize: size,
+          lineHeight: size * 1.25,
           color: color,
           flex: flex ? 1 : 0,
           fontWeight: weight || (size >= 24 ? "bold" : "normal"),

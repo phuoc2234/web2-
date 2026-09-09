@@ -87,33 +87,25 @@ const EventDetail = ({ navigation, route }) => {
                 <ArrowLeftIcon />
               </TouchableOpacity>
               <Text style={styles.headerTitle}>Event Details</Text>
-              <TouchableOpacity
-                accessibilityLabel={isSaved ? "Remove bookmark" : "Save event"}
-                onPress={() => setIsSaved((saved) => !saved)}
-                style={styles.bookmarkButton}
-              >
-                <Text
-                  style={[styles.bookmarkIcon, isSaved && styles.savedIcon]}
+              <View style={styles.headerActions}>
+                <TouchableOpacity
+                  accessibilityLabel="Share event"
+                  onPress={() => navigation?.navigate("share", { event })}
+                  style={styles.shareButton}
                 >
-                  {isSaved ? (
-                    <Image
-                      source={require("../assets/images/like.png")}
-                      style={[
-                        styles.bookmarkImage,
-                        { tintColor: appColors.primary },
-                      ]}
-                    />
-                  ) : (
-                    <Image
-                      source={require("../assets/images/like.png")}
-                      style={[
-                        styles.bookmarkImage,
-                        { tintColor: appColors.white },
-                      ]}
-                    />
-                  )}
-                </Text>
-              </TouchableOpacity>
+                  <Text style={styles.shareIcon}>↗</Text>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  accessibilityLabel={isSaved ? "Remove bookmark" : "Save event"}
+                  onPress={() => setIsSaved((saved) => !saved)}
+                  style={styles.bookmarkButton}
+                >
+                  <Image
+                    source={require("../assets/images/like.png")}
+                    style={[styles.bookmarkImage, { tintColor: isSaved ? appColors.primary : appColors.white }]}
+                  />
+                </TouchableOpacity>
+              </View>
             </View>
           </SafeAreaView>
         </ImageBackground>
@@ -129,7 +121,11 @@ const EventDetail = ({ navigation, route }) => {
             ))}
           </View>
           <Text style={styles.goingText}>+20 Going</Text>
-          <TouchableOpacity style={styles.inviteButton} activeOpacity={0.8}>
+          <TouchableOpacity
+            style={styles.inviteButton}
+            activeOpacity={0.8}
+            onPress={() => navigation?.navigate("invite-friend", { event })}
+          >
             <Text style={styles.inviteText}>Invite</Text>
           </TouchableOpacity>
         </View>
@@ -148,7 +144,11 @@ const EventDetail = ({ navigation, route }) => {
             detail={event.address}
           />
 
-          <View style={styles.organizerRow}>
+          <TouchableOpacity
+            style={styles.organizerRow}
+            activeOpacity={0.8}
+            onPress={() => navigation?.navigate("organizer-profile", { organizer: event.organizer })}
+          >
             <Image
               source={require("../assets/images/avatar2.png")}
               style={styles.organizerAvatar}
@@ -160,7 +160,7 @@ const EventDetail = ({ navigation, route }) => {
             <TouchableOpacity style={styles.followButton} activeOpacity={0.8}>
               <Text style={styles.followText}>Follow</Text>
             </TouchableOpacity>
-          </View>
+          </TouchableOpacity>
 
           <Text style={[styles.sectionTitle, { marginTop: 35 }]}>
             About Event
@@ -225,6 +225,16 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "600",
   },
+  headerActions: { alignItems: "center", flexDirection: "row", gap: 8 },
+  shareButton: {
+    alignItems: "center",
+    backgroundColor: "rgba(255,255,255,0.74)",
+    borderRadius: 10,
+    height: 38,
+    justifyContent: "center",
+    width: 38,
+  },
+  shareIcon: { color: appColors.primary, fontSize: 20, fontWeight: "700" },
   bookmarkButton: {
     alignItems: "center",
     backgroundColor: "rgba(255,255,255,0.74)",

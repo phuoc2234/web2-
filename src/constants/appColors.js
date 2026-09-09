@@ -8,6 +8,7 @@ export const appColors = {
   gray3: "#E4DFDF",
   gray4: "#9d9898",
   gray5: "#d9d9d9",
+  textSecondary: "#858397",
   link: "#5669FF",
   danger: "#e74c3c",
 };

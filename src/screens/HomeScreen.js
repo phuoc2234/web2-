@@ -102,6 +102,8 @@ export const HomeScreen = ({
   onOpenEvents,
   onOpenProfile,
   onOpenMap,
+  onOpenSearch,
+  onOpenFilter,
   savedEvents = {},
   onToggleBookmark,
 }) => {
@@ -175,22 +177,29 @@ export const HomeScreen = ({
 
             {/* Search Bar + Filter Button */}
             <View style={styles.searchRow}>
-              <View style={styles.searchBar}>
+              <TouchableOpacity
+                style={styles.searchBar}
+                activeOpacity={0.85}
+                onPress={onOpenSearch}
+              >
                 <Image
                   source={require("../assets/images/search.png")}
                   style={{ width: 18, height: 18, tintColor: appColors.white }}
                   resizeMode="contain"
                 />
-                <TextInput
-                  value={searchQuery}
-                  onChangeText={setSearchQuery}
-                  placeholder="Search..."
-                  placeholderTextColor="rgba(255, 255, 255, 0.6)"
-                  style={styles.searchInput}
-                />
-              </View>
+                <View pointerEvents="none" style={styles.searchInputWrapper}>
+                  <TextInput
+                    value={searchQuery}
+                    onChangeText={setSearchQuery}
+                    placeholder="Search..."
+                    placeholderTextColor="rgba(255, 255, 255, 0.6)"
+                    style={styles.searchInput}
+                    editable={false}
+                  />
+                </View>
+              </TouchableOpacity>
 
-              <TouchableOpacity style={styles.filterBtn} activeOpacity={0}>
+              <TouchableOpacity style={styles.filterBtn} activeOpacity={0.8} onPress={onOpenFilter}>
                 <Image
                   source={require("../assets/images/filter.png")}
                   style={{ width: 18, height: 18 }}
@@ -318,7 +327,7 @@ export const HomeScreen = ({
               >
                 {/* Event Image / Banner Background */}
                 <ImageBackground
-                  source={require("../assets/images/bg_event.png")}
+                  source={event.image}
                   style={[
                     styles.eventBanner,
                     { backgroundColor: event.bgGradient },
@@ -736,6 +745,9 @@ const styles = StyleSheet.create({
     color: appColors.white,
     height: "100%",
   },
+  searchInputWrapper: {
+    flex: 1,
+  },
   filterBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -800,7 +812,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   eventCard: {
-    width: width * 0.65,
+    width: Math.min(width * 0.78, 320),
     backgroundColor: appColors.white,
     borderRadius: 18,
     padding: 10,
@@ -811,12 +823,16 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   eventBanner: {
-    height: 130,
+    height: 142,
     borderRadius: 14,
     padding: 10,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
+  },
+  eventBannerImage: {
+    borderRadius: 14,
+    resizeMode: "cover",
   },
   bookmarkButton: {
     alignItems: "center",
